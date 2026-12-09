@@ -41,6 +41,8 @@ ek sare occurences ko dusre se replace krdo
 
 dekho when i=0, yaa too 1 ko 4 kro yaa too 4 koo 1
 
+dsu bcs we have to find ultimate parent
+
 
 */
 
@@ -57,8 +59,6 @@ public:
 
     int minOperations(vector<int>& nums){
 
-        mp.clear();
-
         int n=nums.size(),l=0,h=n-1,count=0;
 
         while(l<h){
@@ -68,6 +68,7 @@ public:
 
             if(x!=y){
                 mp[x]=y;
+                nums[l]=nums[h]; //iss line ki zaroort nhi h
                 count++;
             }
 
@@ -78,4 +79,6 @@ public:
         return count;
     }
 };
+
+
 
